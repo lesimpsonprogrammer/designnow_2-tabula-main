@@ -1,0 +1,24 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "momentum-tabula",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-03",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // The app does client-side routing (reads location.pathname), so unknown paths get index.html.
+    "not_found_handling": "single-page-application",
+    // Serve files exactly as named: Vercel serves /pdf-center.html directly, whereas the default
+    // "auto-trailing-slash" would 307-redirect it to /pdf-center.
+    "html_handling": "none",
+    // /api* and /assets/* run the Worker first (the latter so missing files 404 instead of hitting the SPA
+    // fallback); everything else is served straight from assets.
+    "run_worker_first": ["/api", "/api/*", "/assets/*"]
+  },
+  "observability": { "enabled": true }
+  // Secrets (set with `wrangler secret put`, never commit values):
+  //   DATABASE_URL, SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY
+  // Build-time (Cloudflare build environment, baked into the bundle by Vite):
+  //   VITE_SUPABASE_URL, VITE_SUPABASE_PUBLISHABLE_KEY
+}
