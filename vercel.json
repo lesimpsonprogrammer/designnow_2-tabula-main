@@ -1,0 +1,4 @@
+{
+  "rewrites": [{ "source": "/tabpdf", "destination": "/tabpdf.html" }],
+  "redirects": [{ "source": "/pdf-viewer.html", "destination": "/tabpdf", "permanent": false }]
+}

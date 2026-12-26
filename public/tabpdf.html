@@ -1923,7 +1923,7 @@
     catch (err) { showErrorIn(libError, 'Could not clear the Library: ' + (err && err.message ? err.message : 'unknown error')); }
   });
 
-  /* Open on the tab named in the URL hash, e.g. pdf-viewer.html#merge */
+  /* Open on the tab named in the URL hash, e.g. tabpdf#merge */
   const initialTab = location.hash.slice(1);
   if (panels[initialTab]) setTab(initialTab, false);
 </script>
